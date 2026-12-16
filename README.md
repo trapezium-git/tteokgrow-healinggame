@@ -11887,6 +11887,312 @@ const oldRender=window.render;window.render=function(){const r=oldRender.apply(t
 ensure();window.tteokProgress={render,claimMission,claimAchievement};
 })();
 </script>
+<style>
+  body.xmas-theme {
+    background: linear-gradient(#fce8e8 0%, #eaf6ea 50%, #e8f0e8 100%) !important;
+  }
 
+  #xmasPreview {
+    display: none;
+    margin: 18px 12px 10px;
+    padding: 14px 16px;
+    background: #fff8f0;
+    border: 1.5px solid #e8c9a8;
+    border-radius: 14px;
+    color: #6b4a2e;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  #xmasPreview b {
+    color: #b54a2e;
+  }
+
+  .xmas-tree-deco {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.15));
+  }
+
+  #xmasTreeCard {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #c45c4a;
+    background: #fff8f0;
+    border-radius: 12px;
+    text-align: left;
+    color: #294332;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  #xmasTreeCard:hover {
+    background: #ffefdf;
+  }
+  #xmasTreeCard .bthumb {
+    flex: none;
+    width: 50px;
+    height: 50px;
+  }
+  #xmasTreeCard b {
+    display: block;
+    font-size: 13px;
+  }
+  #xmasTreeCard small {
+    display: block;
+    color: #6a806e;
+    font-weight: 600;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  #xmasTreeCard .price {
+    color: #2a5791;
+    font-weight: 800;
+    font-size: 12px;
+  }
+</style>
+
+<div id="xmasPreview">
+  <b>🎄 크리스마스 특집 예고</b><br>
+  12월 24일부터 26일까지 아이템 뽑기에서 진저브레드맨 토핑이 등장하고,<br>
+  필드에 크리스마스 트리를 세울 수 있으며 화면 분위기가 바뀝니다.
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  function getXmasPhase() {
+    const d = new Date();
+    if (d.getMonth() !== 11) return 'none';
+    const day = d.getDate();
+    if (day >= 1 && day <= 23) return 'preview';
+    if (day >= 24 && day <= 26) return 'active';
+    return 'none';
+  }
+
+  const phase = getXmasPhase();
+
+  const previewEl = document.getElementById('xmasPreview');
+  if (previewEl) {
+    previewEl.style.display = (phase === 'preview') ? 'block' : 'none';
+  }
+
+  if (phase === 'active') {
+    document.body.classList.add('xmas-theme');
+  }
+
+  try {
+    if (typeof TOPS !== 'undefined' && Array.isArray(TOPS) && !TOPS.includes('쿠키(진저)')) {
+      TOPS.push('쿠키(진저)');
+    }
+    if (typeof TOPITEM !== 'undefined' && TOPITEM) {
+      TOPITEM['쿠키(진저)'] = '쿠키토핑';
+    }
+    if (typeof ITEMS !== 'undefined' && Array.isArray(ITEMS) && !ITEMS.includes('쿠키토핑')) {
+      ITEMS.push('쿠키토핑');
+    }
+    if (typeof EMOJI !== 'undefined' && Array.isArray(EMOJI)) {
+      while (EMOJI.length < ITEMS.length - 1) EMOJI.push('🎁');
+      if (EMOJI.length < ITEMS.length) EMOJI.push('🍪');
+    }
+  } catch (e) {}
+
+  if (phase === 'active' && typeof window.drawItem === 'function') {
+    window.drawItem = function () {
+      if (game.water < 1000) {
+        return log('물 1,000ml가 필요합니다.');
+      }
+
+      game.water -= 1000;
+
+      const r = Math.random() * 100;
+      let item;
+
+      if (r < 20) {
+        item = '쿠키토핑';
+      } else if (r < 45) {
+        item = '회복약';
+      } else if (r < 60) {
+        item = '딸기토핑';
+      } else if (r < 75) {
+        item = '멜론토핑';
+      } else if (r < 90) {
+        item = '블루베리토핑';
+      } else {
+        item = '레벨업권';
+      }
+
+      game.items.push(item);
+      log(item + '을(를) 획득했습니다!');
+      save();
+      render();
+    };
+  }
+
+  if (typeof window.tteokSVG === 'function') {
+    const _originalTteokSVG = window.tteokSVG;
+
+    window.tteokSVG = function (t, enemy, width) {
+      enemy = !!enemy;
+      width = width || 150;
+
+      let svg = _originalTteokSVG(t, enemy, width);
+
+      if (!enemy && t && t.topping === '쿠키(진저)') {
+        const ginger = `
+          <g transform="translate(97, 26) scale(0.95)">
+            <path d="M0 9
+                     C-13 9 -15 22 -13 34
+                     L-9 48
+                     L9 48
+                     L13 34
+                     C15 22 13 9 0 9 Z"
+                  fill="#d4a574" stroke="#5c3a1e" stroke-width="2.1" stroke-linejoin="round"/>
+            <circle cx="0" cy="0" r="12.5" fill="#d4a574" stroke="#5c3a1e" stroke-width="2.1"/>
+            <circle cx="-4.2" cy="-1.8" r="1.7" fill="#5c3a1e"/>
+            <circle cx="4.2" cy="-1.8" r="1.7" fill="#5c3a1e"/>
+            <path d="M-3.8 4.8 Q0 8.5 3.8 4.8" fill="none" stroke="#5c3a1e" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="0" cy="18" r="2" fill="#c45c4a"/>
+            <circle cx="0" cy="27.5" r="2" fill="#c45c4a"/>
+            <path d="M-13 20 Q-21 24 -19 32" fill="none" stroke="#5c3a1e" stroke-width="3.3" stroke-linecap="round"/>
+            <path d="M13 20 Q21 24 19 32" fill="none" stroke="#5c3a1e" stroke-width="3.3" stroke-linecap="round"/>
+          </g>
+        `;
+        svg = svg.replace('</svg>', ginger + '</svg>');
+      }
+
+      return svg;
+    };
+  }
+
+  function treeSVG(size) {
+    size = size || 56;
+    return `
+      <svg viewBox="0 0 64 78" width="${size}" height="${size * 1.2}">
+        <rect x="28" y="58" width="8" height="16" rx="1" fill="#6b4a2e" stroke="#3d2a18" stroke-width="1.4"/>
+        <path d="M32 4 L52 30 L42 30 L58 52 L10 52 L26 30 L14 30 Z"
+              fill="#2e8b57" stroke="#1a5c38" stroke-width="1.7" stroke-linejoin="round"/>
+        <circle cx="32" cy="8" r="3.4" fill="#f5d76e" stroke="#c9a227" stroke-width="1"/>
+        <circle cx="24" cy="36" r="2.5" fill="#e74c3c"/>
+        <circle cx="40" cy="40" r="2.5" fill="#f1c40f"/>
+        <circle cx="30" cy="46" r="2.3" fill="#e74c3c"/>
+        <circle cx="38" cy="28" r="2.2" fill="#3498db"/>
+        <circle cx="22" cy="44" r="2" fill="#9b59b6"/>
+      </svg>
+    `;
+  }
+
+  if (phase === 'active') {
+    try {
+      if (!game.xmas) game.xmas = { trees: [] };
+
+      function placeXmasTree() {
+        if (game.water < 2500) {
+          return log('크리스마스 트리 설치에 물 2,500ml가 필요합니다.');
+        }
+        if (game.xmas.trees.length >= 3) {
+          return log('트리는 최대 3개까지 세울 수 있습니다.');
+        }
+
+        game.water -= 2500;
+        game.xmas.trees.push({
+          id: Date.now(),
+          x: 18 + Math.random() * 60,
+          y: 22 + Math.random() * 48
+        });
+        save();
+        renderXmasTrees();
+        log('🎄 크리스마스 트리를 세웠습니다!');
+        render();
+      }
+
+      function renderXmasTrees() {
+        const area = document.getElementById('fieldArea');
+        if (!area) return;
+
+        area.querySelectorAll('.xmas-tree-deco').forEach(el => el.remove());
+
+        (game.xmas.trees || []).forEach(t => {
+          const wrap = document.createElement('div');
+          wrap.className = 'xmas-tree-deco';
+          wrap.style.left = t.x + '%';
+          wrap.style.top = t.y + '%';
+          wrap.style.transform = 'translate(-50%, -70%)';
+          wrap.innerHTML = treeSVG(58);
+          area.appendChild(wrap);
+        });
+      }
+
+      function injectTreeCard() {
+        const catalog = document.getElementById('bCatalog');
+        if (!catalog) return;
+        if (document.getElementById('xmasTreeCard')) return;
+
+        const card = document.createElement('button');
+        card.id = 'xmasTreeCard';
+        card.type = 'button';
+        card.innerHTML = `
+          <div class="bthumb">${treeSVG(48)}</div>
+          <div class="grow">
+            <b>크리스마스 트리</b>
+            <small>장식용 · 최대 3개</small>
+            <span class="price">💧 2,500ml</span>
+          </div>
+        `;
+        card.onclick = placeXmasTree;
+
+        catalog.insertBefore(card, catalog.firstChild);
+      }
+
+      const catalog = document.getElementById('bCatalog');
+      if (catalog) {
+        const observer = new MutationObserver(function () {
+          injectTreeCard();
+        });
+        observer.observe(catalog, { childList: true, subtree: false });
+        injectTreeCard();
+      }
+
+      if (window.TteokBuild && typeof TteokBuild.enterBuild === 'function') {
+        const _enterBuild = TteokBuild.enterBuild;
+        TteokBuild.enterBuild = function () {
+          _enterBuild.apply(this, arguments);
+          setTimeout(injectTreeCard, 50);
+          setTimeout(injectTreeCard, 200);
+        };
+      }
+
+      const oldSyncField = window.syncField;
+      if (typeof oldSyncField === 'function') {
+        window.syncField = function () {
+          oldSyncField.apply(this, arguments);
+          renderXmasTrees();
+        };
+      }
+
+      const oldRender = window.render;
+      if (typeof oldRender === 'function') {
+        window.render = function () {
+          oldRender.apply(this, arguments);
+          if (typeof currentTab !== 'undefined' && currentTab === 'field') {
+            renderXmasTrees();
+            setTimeout(injectTreeCard, 30);
+          }
+        };
+      }
+
+      setTimeout(renderXmasTrees, 400);
+      setTimeout(injectTreeCard, 500);
+    } catch (e) {
+      console.warn('Xmas tree error', e);
+    }
+  }
+
+  console.log('[Xmas Event] phase =', phase);
+})();
+</script>
 </body>
 </html>
