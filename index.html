@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>떡이 키우기</title>
+<meta name="google-site-verification" content="qgPhxwWHz9BLdDIymK9wEI70CAzMOvv7NTDDz1PggFc" />
 
 <style>
 *{box-sizing:border-box}
