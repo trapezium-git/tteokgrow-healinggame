@@ -11985,19 +11985,23 @@ ensure();window.tteokProgress={render,claimMission,claimAchievement};
     document.body.classList.add('xmas-theme');
   }
 
+  // 쿠키(진저) 토핑과 쿠키토핑 아이템은 크리스마스 기간에만 등록한다.
+  // 기간 밖에는 뽑기/토핑 선택 목록에서 제외하되, 이미 보유한 데이터는 삭제하지 않는다.
   try {
-    if (typeof TOPS !== 'undefined' && Array.isArray(TOPS) && !TOPS.includes('쿠키(진저)')) {
-      TOPS.push('쿠키(진저)');
-    }
-    if (typeof TOPITEM !== 'undefined' && TOPITEM) {
-      TOPITEM['쿠키(진저)'] = '쿠키토핑';
-    }
-    if (typeof ITEMS !== 'undefined' && Array.isArray(ITEMS) && !ITEMS.includes('쿠키토핑')) {
-      ITEMS.push('쿠키토핑');
-    }
-    if (typeof EMOJI !== 'undefined' && Array.isArray(EMOJI)) {
-      while (EMOJI.length < ITEMS.length - 1) EMOJI.push('🎁');
-      if (EMOJI.length < ITEMS.length) EMOJI.push('🍪');
+    if (phase === 'active') {
+      if (typeof TOPS !== 'undefined' && Array.isArray(TOPS) && !TOPS.includes('쿠키(진저)')) {
+        TOPS.push('쿠키(진저)');
+      }
+      if (typeof TOPITEM !== 'undefined' && TOPITEM) {
+        TOPITEM['쿠키(진저)'] = '쿠키토핑';
+      }
+      if (typeof ITEMS !== 'undefined' && Array.isArray(ITEMS) && !ITEMS.includes('쿠키토핑')) {
+        ITEMS.push('쿠키토핑');
+      }
+      if (typeof EMOJI !== 'undefined' && Array.isArray(EMOJI)) {
+        while (EMOJI.length < ITEMS.length - 1) EMOJI.push('🎁');
+        if (EMOJI.length < ITEMS.length) EMOJI.push('🍪');
+      }
     }
   } catch (e) {}
 
@@ -12044,22 +12048,41 @@ ensure();window.tteokProgress={render,claimMission,claimAchievement};
 
       if (!enemy && t && t.topping === '쿠키(진저)') {
         const ginger = `
-          <g transform="translate(97, 26) scale(0.95)">
-            <path d="M0 9
-                     C-13 9 -15 22 -13 34
-                     L-9 48
-                     L9 48
-                     L13 34
-                     C15 22 13 9 0 9 Z"
-                  fill="#d4a574" stroke="#5c3a1e" stroke-width="2.1" stroke-linejoin="round"/>
-            <circle cx="0" cy="0" r="12.5" fill="#d4a574" stroke="#5c3a1e" stroke-width="2.1"/>
-            <circle cx="-4.2" cy="-1.8" r="1.7" fill="#5c3a1e"/>
-            <circle cx="4.2" cy="-1.8" r="1.7" fill="#5c3a1e"/>
-            <path d="M-3.8 4.8 Q0 8.5 3.8 4.8" fill="none" stroke="#5c3a1e" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="0" cy="18" r="2" fill="#c45c4a"/>
-            <circle cx="0" cy="27.5" r="2" fill="#c45c4a"/>
-            <path d="M-13 20 Q-21 24 -19 32" fill="none" stroke="#5c3a1e" stroke-width="3.3" stroke-linecap="round"/>
-            <path d="M13 20 Q21 24 19 32" fill="none" stroke="#5c3a1e" stroke-width="3.3" stroke-linecap="round"/>
+          <g transform="translate(106, 50) rotate(-30) scale(0.5)" aria-label="진저브레드맨 토핑">
+            <g stroke="#6e4119" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M-8 -6 Q-16 -4 -17 2"/>
+              <path d="M8 -6 Q16 -4 17 2"/>
+              <path d="M-4 9 L-6.5 24 Q-7 27 -10 26"/>
+              <path d="M4 9 L6.5 24 Q7 27 10 26"/>
+            </g>
+            <g fill="#6e4119">
+              <circle cx="0" cy="-22" r="11.2"/>
+              <rect x="-11.2" y="-13.2" width="22.4" height="25.4" rx="9"/>
+            </g>
+            <g stroke="#d9a563" stroke-width="6.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M-8 -6 Q-16 -4 -17 2"/>
+              <path d="M8 -6 Q16 -4 17 2"/>
+              <path d="M-4 9 L-6.5 24 Q-7 27 -10 26"/>
+              <path d="M4 9 L6.5 24 Q7 27 10 26"/>
+            </g>
+            <g fill="#d9a563">
+              <circle cx="0" cy="-22" r="9.8"/>
+              <rect x="-9.8" y="-11.8" width="19.6" height="22" rx="7.5"/>
+            </g>
+            <g stroke="#fff8ea" stroke-width="1.5" fill="none" stroke-linecap="round">
+              <path d="M-4.5 0 q1.5 2.2 3 0 t3 0 t3 0" transform="translate(-12.5 -2) rotate(-42)"/>
+              <path d="M-4.5 0 q1.5 2.2 3 0 t3 0 t3 0" transform="translate(12.5 -2) rotate(42)"/>
+              <path d="M-4.5 0 q1.5 2.2 3 0 t3 0 t3 0" transform="translate(-5.25 16.5) rotate(99.5)"/>
+              <path d="M-4.5 0 q1.5 2.2 3 0 t3 0 t3 0" transform="translate(5.25 16.5) rotate(80.5)"/>
+            </g>
+            <circle cx="-3.4" cy="-24" r="1.5" fill="#24402e"/>
+            <circle cx="3.4" cy="-24" r="1.5" fill="#24402e"/>
+            <path d="M-4.2 -18.5 Q0 -14.2 4.2 -18.5" fill="none" stroke="#24402e" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M0 -9.5 L-6.5 -13.5 L-6.5 -5.5 Z M0 -9.5 L6.5 -13.5 L6.5 -5.5 Z" fill="#d64535" stroke="#8e2319" stroke-width="0.8" stroke-linejoin="round"/>
+            <circle cx="0" cy="-9.5" r="1.8" fill="#b8332a"/>
+            <circle cx="0" cy="-2" r="1.3" fill="#24402e"/>
+            <circle cx="0" cy="3" r="1.3" fill="#24402e"/>
+            <circle cx="0" cy="8" r="1.3" fill="#24402e"/>
           </g>
         `;
         svg = svg.replace('</svg>', ginger + '</svg>');
